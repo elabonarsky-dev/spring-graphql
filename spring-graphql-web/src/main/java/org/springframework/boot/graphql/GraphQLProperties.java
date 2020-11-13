@@ -15,7 +15,9 @@
  */
 package org.springframework.boot.graphql;
 
+import org.springframework.boot.actuate.autoconfigure.metrics.AutoTimeProperties;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.boot.context.properties.NestedConfigurationProperty;
 
 @ConfigurationProperties(prefix = "spring.graphql")
 public class GraphQLProperties {
@@ -45,4 +47,5 @@ public class GraphQLProperties {
 	public void setSchemaLocation(String schemaLocation) {
 		this.schemaLocation = schemaLocation;
 	}
+
 }
