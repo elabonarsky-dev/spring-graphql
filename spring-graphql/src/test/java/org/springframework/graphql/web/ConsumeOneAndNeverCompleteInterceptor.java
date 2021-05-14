@@ -24,7 +24,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class ConsumeOneAndNeverCompleteInterceptor implements WebInterceptor {
 
 	@Override
-	public Mono<WebOutput> intercept(WebInput webInput, WebGraphQLHandler next) {
+	public Mono<WebOutput> intercept(WebInput webInput, WebGraphQlHandler next) {
 		return next.handle(webInput).map(output ->
 				output.transform(builder -> {
 					Publisher<?> publisher = output.getData();
