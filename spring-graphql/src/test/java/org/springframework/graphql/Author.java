@@ -17,6 +17,8 @@ package org.springframework.graphql;
 
 public class Author {
 
+	Long id;
+
 	String firstName;
 
 	String lastName;
@@ -24,11 +26,20 @@ public class Author {
 	public Author() {
 	}
 
-	public Author(String firstName, String lastName) {
+	public Author(Long id, String firstName, String lastName) {
+		this.id = id;
 		this.firstName = firstName;
 		this.lastName = lastName;
 	}
 
+
+	public void setId(Long id) {
+		this.id = id;
+	}
+
+	public Long getId() {
+		return this.id;
+	}
 
 	public String getFirstName() {
 		return this.firstName;
