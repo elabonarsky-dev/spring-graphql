@@ -17,11 +17,15 @@
 package org.springframework.graphql.boot.test.tester;
 
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Import;
-import org.springframework.graphql.test.tester.GraphQlTester;
+import org.springframework.graphql.boot.GraphQlProperties;
 import org.springframework.graphql.test.tester.WebGraphQlTester;
+import org.springframework.test.web.reactive.server.WebTestClient;
+import org.springframework.web.reactive.function.client.WebClient;
 
 /**
  * Auto-configuration for {@link WebGraphQlTester}.
@@ -30,10 +34,17 @@ import org.springframework.graphql.test.tester.WebGraphQlTester;
  * @since 1.0.0
  */
 @Configuration(proxyBeanMethods = false)
-@ConditionalOnClass({GraphQlTester.class})
+@ConditionalOnClass({WebClient.class, WebTestClient.class, WebGraphQlTester.class})
 @AutoConfigureAfter(value = WebTestClientMockMvcAutoConfiguration.class,
 		name = "org.springframework.boot.test.autoconfigure.web.reactive.WebTestClientAutoConfiguration")
-@Import({GraphQlTesterConfiguration.WebTestClientConfig.class, GraphQlTesterConfiguration.WebGraphQlHandlerConfig.class})
 public class WebGraphQlTesterAutoConfiguration {
+
+	@Bean
+	@ConditionalOnBean(WebTestClient.class)
+	@ConditionalOnMissingBean
+	public WebGraphQlTester webTestClientGraphQlTester(WebTestClient webTestClient, GraphQlProperties properties) {
+		WebTestClient mutatedWebTestClient = webTestClient.mutate().baseUrl(properties.getPath()).build();
+		return WebGraphQlTester.create(mutatedWebTestClient);
+	}
 
 }

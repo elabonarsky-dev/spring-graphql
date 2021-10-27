@@ -22,74 +22,44 @@ import org.springframework.boot.autoconfigure.AutoConfigurations;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.graphql.boot.GraphQlProperties;
-import org.springframework.graphql.test.tester.WebGraphQlTester;
-import org.springframework.graphql.web.WebGraphQlHandler;
-import org.springframework.test.web.reactive.server.WebTestClient;
-import org.springframework.web.reactive.function.server.RouterFunction;
-import org.springframework.web.reactive.function.server.RouterFunctions;
-import org.springframework.web.reactive.function.server.ServerResponse;
+import org.springframework.graphql.GraphQlService;
+import org.springframework.graphql.test.tester.GraphQlTester;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 
 /**
- * Tests for {@link WebGraphQlTesterAutoConfiguration}
+ * Tests for {@link GraphQlTesterAutoConfiguration}
  *
  * @author Brian Clozel
  */
 class GraphQlTesterAutoConfigurationTests {
 
 	private final ApplicationContextRunner contextRunner = new ApplicationContextRunner()
-			.withConfiguration(AutoConfigurations.of(WebGraphQlTesterAutoConfiguration.class));
+			.withConfiguration(AutoConfigurations.of(GraphQlTesterAutoConfiguration.class));
 
 	@Test
-	void shouldNotBeConfiguredWithoutGraphQlHandlerNorWebTestClient() {
+	void shouldNotBeConfiguredWithoutGraphQlService() {
 		this.contextRunner.run((context) -> {
 			assertThat(context).hasNotFailed();
-			assertThat(context).doesNotHaveBean(WebGraphQlTester.class);
+			assertThat(context).doesNotHaveBean(GraphQlTester.class);
 		});
 	}
 
 	@Test
-	void shouldBeConfiguredWhenGraphQlHandlerPresent() {
-		this.contextRunner.withUserConfiguration(HandlerConfiguration.class).run((context) -> {
+	void shouldBeConfiguredWhenGraphQlServicePresent() {
+		this.contextRunner.withUserConfiguration(GraphQlServiceConfiguration.class).run((context) -> {
 			assertThat(context).hasNotFailed();
-			assertThat(context).hasSingleBean(WebGraphQlTester.class);
-		});
-	}
-
-	@Test
-	void shouldBeConfiguredWhenWebTestClientPresent() {
-		this.contextRunner.withUserConfiguration(WebTestClientConfiguration.class).run((context) -> {
-			assertThat(context).hasNotFailed();
-			assertThat(context).hasSingleBean(WebGraphQlTester.class);
+			assertThat(context).hasSingleBean(GraphQlTester.class);
 		});
 	}
 
 	@Configuration(proxyBeanMethods = false)
-	static class HandlerConfiguration {
+	static class GraphQlServiceConfiguration {
 
 		@Bean
-		WebGraphQlHandler webGraphQlHandler() {
-			return mock(WebGraphQlHandler.class);
-		}
-
-	}
-
-	@Configuration(proxyBeanMethods = false)
-	static class WebTestClientConfiguration {
-
-		@Bean
-		WebTestClient webTestClient() {
-			RouterFunction<ServerResponse> routes =
-					RouterFunctions.route().POST("/graphql", (request) -> ServerResponse.ok().build()).build();
-			return WebTestClient.bindToRouterFunction(routes).build();
-		}
-
-		@Bean
-		GraphQlProperties graphQlProperties() {
-			return new GraphQlProperties();
+		GraphQlService graphQlService() {
+			return mock(GraphQlService.class);
 		}
 
 	}
