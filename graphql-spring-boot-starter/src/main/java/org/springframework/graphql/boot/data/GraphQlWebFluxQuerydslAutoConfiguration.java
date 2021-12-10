@@ -49,7 +49,7 @@ import org.springframework.graphql.execution.GraphQlSource;
  */
 @Configuration(proxyBeanMethods = false)
 @ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.REACTIVE)
-@ConditionalOnClass({GraphQL.class, QuerydslPredicateExecutor.class })
+@ConditionalOnClass({GraphQL.class, ReactiveQuerydslPredicateExecutor.class })
 @ConditionalOnBean(GraphQlSource.class)
 @AutoConfigureAfter(GraphQlAutoConfiguration.class)
 public class GraphQlWebFluxQuerydslAutoConfiguration {
