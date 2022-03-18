@@ -19,7 +19,7 @@ package org.springframework.graphql;
 import reactor.core.publisher.Mono;
 
 /**
- * Strategy to execute a GraphQL request.
+ * Strategy to execute a GraphQL request by inoking GraphQL Java.
  *
  * @author Rossen Stoyanchev
  * @since 1.0.0
@@ -27,10 +27,10 @@ import reactor.core.publisher.Mono;
 public interface GraphQlService {
 
 	/**
-	 * Execute the GraphQL request and return the result.
-	 * @param input container for GraphQL request input
-	 * @return the result from execution
+	 * Execute the request and return the response.
+	 * @param request the request to execute
+	 * @return the resulting response
 	 */
-	Mono<RequestOutput> execute(RequestInput input);
+	Mono<ExecutionGraphQlResponse> execute(ExecutionGraphQlRequest request);
 
 }
