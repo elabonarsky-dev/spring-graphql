@@ -49,7 +49,7 @@ final class GenericGraphQlClient extends AbstractDelegatingGraphQlClient {
 
 	@Override
 	public Builder mutate() {
-		Builder builder = new Builder(transport);
+		Builder builder = new Builder(this.transport);
 		this.builderInitializer.accept(builder);
 		return builder;
 	}
