@@ -31,8 +31,9 @@ import org.springframework.web.reactive.function.client.WebClient;
 
 /**
  * Transport to execute GraphQL requests over HTTP via {@link WebClient}.
- * Supports only single-response requests over HTTP POST. For subscription
- * requests, see {@link WebSocketGraphQlTransport}.
+ *
+ * <p>Supports only single-response requests over HTTP POST. For subscriptions,
+ * see {@link WebSocketGraphQlTransport} and {@link RSocketGraphQlTransport}.
  *
  * @author Rossen Stoyanchev
  * @since 1.0.0
