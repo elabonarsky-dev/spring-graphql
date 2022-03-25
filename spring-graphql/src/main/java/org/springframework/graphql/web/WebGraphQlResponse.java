@@ -16,18 +16,14 @@
 
 package org.springframework.graphql.web;
 
-import java.util.List;
-import java.util.Map;
 import java.util.function.Consumer;
 
 import graphql.ExecutionResult;
-import graphql.ExecutionResultImpl;
-import graphql.GraphQLError;
 
 import org.springframework.graphql.ExecutionGraphQlResponse;
 import org.springframework.graphql.support.DefaultExecutionGraphQlResponse;
 import org.springframework.http.HttpHeaders;
-import org.springframework.lang.Nullable;
+
 
 /**
  * {@link org.springframework.graphql.GraphQlResponse} implementation for server
@@ -83,51 +79,15 @@ public class WebGraphQlResponse extends DefaultExecutionGraphQlResponse {
 	/**
 	 * Builder to transform a {@link WebGraphQlResponse}.
 	 */
-	public static final class Builder {
-
-		private final WebGraphQlResponse original;
-
-		private final ExecutionResultImpl.Builder executionResultBuilder;
+	public static final class Builder extends DefaultExecutionGraphQlResponse.Builder<Builder, WebGraphQlResponse> {
 
 		private Builder(WebGraphQlResponse original) {
-			this.original = original;
-			this.executionResultBuilder = ExecutionResultImpl.newExecutionResult().from(original.getExecutionResult());
+			super(original);
 		}
 
-		/**
-		 * Set the {@link ExecutionResult#getData() data} of the GraphQL execution result.
-		 * @param data the execution result data
-		 * @return the current builder
-		 */
-		public Builder data(Object data) {
-			this.executionResultBuilder.data(data);
-			return this;
-		}
-
-		/**
-		 * Set the {@link ExecutionResult#getErrors() errors} of the GraphQL execution
-		 * result.
-		 * @param errors the execution result errors
-		 * @return the current builder
-		 */
-		public Builder errors(@Nullable List<GraphQLError> errors) {
-			this.executionResultBuilder.errors(errors);
-			return this;
-		}
-
-		/**
-		 * Set the {@link ExecutionResult#getExtensions() extensions} of the GraphQL
-		 * execution result.
-		 * @param extensions the execution result extensions
-		 * @return the current builder
-		 */
-		public Builder extensions(@Nullable Map<Object, Object> extensions) {
-			this.executionResultBuilder.extensions(extensions);
-			return this;
-		}
-
-		public WebGraphQlResponse build() {
-			return new WebGraphQlResponse(this.original, this.executionResultBuilder.build());
+		@Override
+		protected WebGraphQlResponse build(WebGraphQlResponse original, ExecutionResult newResult) {
+			return new WebGraphQlResponse(original, newResult);
 		}
 
 	}

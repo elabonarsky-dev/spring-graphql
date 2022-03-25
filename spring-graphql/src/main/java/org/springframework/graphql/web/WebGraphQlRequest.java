@@ -30,6 +30,7 @@ import org.springframework.web.server.ServerWebInputException;
 import org.springframework.web.util.UriComponents;
 import org.springframework.web.util.UriComponentsBuilder;
 
+
 /**
  * {@link org.springframework.graphql.GraphQlRequest} implementation for server
  * handling over HTTP or WebSocket. Provides access to the URL and headers of
@@ -51,8 +52,7 @@ public class WebGraphQlRequest extends DefaultExecutionGraphQlRequest implements
 	 * @param uri the URL for the HTTP request or WebSocket handshake
 	 * @param headers the HTTP request headers
 	 * @param body the deserialized content of the GraphQL request
-	 * @param id an identifier for the GraphQL request, e.g. a subscription id for
-	 * correlating request and response messages, or it could be an id associated with the
+	 * @param id an identifier for the GraphQL request
 	 * @param locale the locale from the HTTP request, if any
 	 */
 	public WebGraphQlRequest(

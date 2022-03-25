@@ -22,11 +22,11 @@ import reactor.core.publisher.Mono;
 
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.graphql.ExecutionGraphQlService;
-import org.springframework.util.Assert;
+
 
 /**
  * Interceptor for server handling of GraphQL over HTTP or WebSocket requests,
- * providing access info about the underlying HTTP request or WebSocket
+ * providing access to info about the underlying HTTP request or WebSocket
  * handshake, and allowing customization of the {@link ExecutionInput} and
  * the {@link ExecutionResult}.
  *
@@ -53,15 +53,11 @@ public interface WebGraphQlHandlerInterceptor {
 	/**
 	 * Return a new {@link WebGraphQlHandlerInterceptor} that invokes the current
 	 * interceptor first and then the one that is passed in.
-	 * @param interceptor the interceptor to delegate to after "this"
-	 * @return the new {@code WebGraphQlHandlerInterceptor}
+	 * @param nextInterceptor the interceptor to delegate to after the current
+	 * @return a new interceptor that chains the two
 	 */
-	default WebGraphQlHandlerInterceptor andThen(WebGraphQlHandlerInterceptor interceptor) {
-		Assert.notNull(interceptor, "WebGraphQlHandlerInterceptor is required");
-		return (request, chain) -> {
-			Chain nextChain = nextRequest -> interceptor.intercept(nextRequest, chain);
-			return intercept(request, nextChain);
-		};
+	default WebGraphQlHandlerInterceptor andThen(WebGraphQlHandlerInterceptor nextInterceptor) {
+		return (request, chain) -> intercept(request, nextRequest -> nextInterceptor.intercept(nextRequest, chain));
 	}
 
 
@@ -79,4 +75,5 @@ public interface WebGraphQlHandlerInterceptor {
 		Mono<WebGraphQlResponse> next(WebGraphQlRequest request);
 
 	}
+
 }
