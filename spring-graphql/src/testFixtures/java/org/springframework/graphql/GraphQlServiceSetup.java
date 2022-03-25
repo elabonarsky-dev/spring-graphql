@@ -16,11 +16,12 @@
 package org.springframework.graphql;
 
 import org.springframework.graphql.execution.DataLoaderRegistrar;
-import org.springframework.graphql.web.WebGraphQlSetup;
+import org.springframework.graphql.server.WebGraphQlHandler;
+import org.springframework.graphql.server.WebGraphQlSetup;
 
 /**
  * Workflow that results in the creation of a {@link ExecutionGraphQlService} or a
- * {@link org.springframework.graphql.web.WebGraphQlHandler}.
+ * {@link WebGraphQlHandler}.
  *
  * @author Rossen Stoyanchev
  */
