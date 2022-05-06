@@ -1,5 +1,5 @@
 /*
- * Copyright 2002-2021 the original author or authors.
+ * Copyright 2002-2022 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -21,18 +21,17 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-import graphql.GraphQLContext;
 import graphql.schema.DataFetchingEnvironment;
 
 import org.springframework.core.annotation.AliasFor;
 
+
 /**
- * Annotation for method parameters obtained from one of the following:
- * <ul>
- * <li>{@link DataFetchingEnvironment#getLocalContext()} -- if it is an
- * instance of {@link GraphQLContext}.
- * <li>{@link DataFetchingEnvironment#getGraphQlContext()}
- * </ul>
+ * Annotation to bind a method parameter to an attribute from the
+ * {@link DataFetchingEnvironment#getGraphQlContext() main} {@code GraphQLContext}.
+ *
+ * <p>To bind to an attribute from the local context instead, see
+ * {@link LocalContextValue @LocalContextValue}.
  *
  * @author Rossen Stoyanchev
  * @since 1.0.0
